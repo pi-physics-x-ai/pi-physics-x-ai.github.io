@@ -74,6 +74,13 @@ const EVENTS = [
     title: "Introduction to Transformers",
   },
   {
+    date: "2027-01-28",
+    time: "11:00 am ET",
+    speaker: "Yoni Kahn",
+    affiliation: "University of Toronto",
+    title: "TBA",
+  },
+  {
     date: "2027-03-18",
     time: "11:00 am ET",
     speaker: "David Shih",
