@@ -87,4 +87,11 @@ const EVENTS = [
     affiliation: "Rutgers University",
     title: "TBA",
   },
+  {
+    date: "2027-03-25",
+    time: "11:00 am ET",
+    speaker: "Lance Dixon",
+    affiliation: "SLAC National Accelerator Laboratory",
+    title: "TBA",
+  },
 ];
