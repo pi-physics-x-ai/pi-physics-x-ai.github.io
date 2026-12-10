@@ -74,6 +74,13 @@ const EVENTS = [
     title: "Introduction to Transformers",
   },
   {
+    date: "2027-01-14",
+    time: "11:00 am ET",
+    speaker: "Andrey Shkerin",
+    affiliation: "Perimeter Institute for Theoretical Physics",
+    title: "TBA",
+  },
+  {
     date: "2027-01-28",
     time: "11:00 am ET",
     speaker: "Yoni Kahn",
