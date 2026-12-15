@@ -74,6 +74,28 @@ const EVENTS = [
     title: "Introduction to Transformers",
   },
   {
+    date: "2027-01-07",
+    time: "11:00 am ET",
+    speaker: "Niayesh Afshordi",
+    affiliation: "Perimeter Institute for Theoretical Physics",
+    title: "What is the role of a physicist in the age of AI?",
+    abstract:
+      "The answer depends on where the coupled human-AI system settles, so I " +
+      "will treat it as a question about steady states: which ones exist, " +
+      "which are stable, and which we would call good. I'll organize the talk " +
+      "around three problems: what to measure, how the coupled system moves, " +
+      "and how to get somewhere better. For measurement I'll take one paper " +
+      "each on flourishing (causal entropic forces), agency (assistance via " +
+      "empowerment), resilience (early-warning signals of tipping points) and " +
+      "morality as practised (the Moral Machine experiment). For dynamics " +
+      "I'll cover model collapse and knowledge collapse, with a minimal toy " +
+      "model that shows a tipping point. For transition I'll discuss " +
+      "AI-mediated deliberation. I'll close with what this suggests for the " +
+      "physicist's role, and with open problems from a project I'm working " +
+      "on, on whether humans and machines can flourish together in a " +
+      "sustainable way.",
+  },
+  {
     date: "2027-01-14",
     time: "11:00 am ET",
     speaker: "Andrey Shkerin",
