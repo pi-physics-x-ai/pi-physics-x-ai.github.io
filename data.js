@@ -123,4 +123,11 @@ const EVENTS = [
     affiliation: "SLAC National Accelerator Laboratory",
     title: "TBA",
   },
+  {
+    date: "2027-04-08",
+    time: "11:00 am ET",
+    speaker: "Risa Wechsler",
+    affiliation: "Stanford University",
+    title: "TBA",
+  },
 ];
