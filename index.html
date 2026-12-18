@@ -97,6 +97,7 @@
     background: var(--card); padding: 9px 14px; font-size: 15px; border-left: 3px solid var(--line);
   }
   .slot .d { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .slot.special { grid-template-columns: 88px 1fr; } .slot.special .who { white-space: normal; }
   .slot .who { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .slot.open { border-left-color: var(--blue); }
   .slot.open .who { color: var(--blue); font-weight: 600; }
@@ -250,22 +251,24 @@
     const byDate = {};
     EVENTS.forEach((e) => { byDate[e.date] = e; });
     const d = new Date(Math.max(today, parseDate(SCHEDULE.firstDate)));
-    while (d.getDay() !== SCHEDULE.weekday) d.setDate(d.getDate() + 1);
+    // Include booked talks outside the regular weekly slot.
     let month = "", open = 0;
-    for (const end = parseDate(SCHEDULE.lastDate); d <= end; d.setDate(d.getDate() + 7)) {
+    for (const end = parseDate(SCHEDULE.lastDate); d <= end; d.setDate(d.getDate() + 1)) {
+      if (d.getDay() !== SCHEDULE.weekday && !byDate[iso(d)]) continue;
       const m = fmt(d, { month: "long", year: "numeric" });
       if (m !== month) { month = m; $("slots").append(el("li", "month", m)); }
       const key = iso(d), ev = byDate[key], off = (SCHEDULE.noSeminar || {})[key];
       const li = el("li", "slot" + (off ? " off" : ev ? "" : " open"));
+      if (d.getDay() !== SCHEDULE.weekday) li.classList.add("special");
       const who = off ? off : ev ? (ev.speaker || "Reserved") : "Open";
       if (!off && !ev) open++;
-      const w = el("span", "who", who);
+      const w = el("span", "who", who + (d.getDay() !== SCHEDULE.weekday && ev && !off && ev.time && ev.time !== "TBA" ? " · " + ev.time : ""));
       if (ev && !off) w.title = ev.speaker + (ev.title && ev.title !== "TBA" ? " — " + ev.title : "");
-      li.append(el("span", "d", fmt(d, { month: "short", day: "numeric" })), w);
+      li.append(el("span", "d", fmt(d, { weekday: d.getDay() !== SCHEDULE.weekday ? "short" : undefined, month: "short", day: "numeric" })), w);
       $("slots").append(li);
     }
     const lead = $("schedule-lead");
-    lead.append(fmt(new Date(2026, 0, 4 + SCHEDULE.weekday), { weekday: "long" }) + "s" +
+    lead.append("Regular slots: ", fmt(new Date(2026, 0, 4 + SCHEDULE.weekday), { weekday: "long" }) + "s" +
                 (SERIES.when.match(/\d.*$/) ? ", " + SERIES.when.match(/\d.*$/)[0] : "") +
                 ". " + open + " open slot" + (open === 1 ? "" : "s") + " through " +
                 fmt(parseDate(SCHEDULE.lastDate), { month: "long", year: "numeric" }) + " — to take one, email one of the ");
