@@ -130,5 +130,5 @@ const EVENTS = [
     affiliation: "Stanford University",
     title: "TBA",
   },
-  { date: "2027-04-09", time: "TBA", speaker: "Jesse Thaler", affiliation: "Massachusetts Institute of Technology", title: "TBA" },
+  { date: "2027-04-09", time: "1:00 pm ET", speaker: "Jesse Thaler", affiliation: "Massachusetts Institute of Technology", title: "TBA" },
 ];
